@@ -1,0 +1,44 @@
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/agents/**"
+      - ".github/instructions/**"
+      - ".github/copilot-instructions.md"
+      - ".github/workflows/copilot-setup-steps.yml"
+      - "AGENTS.md"
+      - "docs/ai/**"
+      - "scripts/validate-ai-orchestration.py"
+  pull_request:
+    paths:
+      - ".github/agents/**"
+      - ".github/instructions/**"
+      - ".github/copilot-instructions.md"
+      - ".github/workflows/copilot-setup-steps.yml"
+      - "AGENTS.md"
+      - "docs/ai/**"
+      - "scripts/validate-ai-orchestration.py"
+
+permissions:
+  contents: read
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate AI orchestration scaffold
+        run: python scripts/validate-ai-orchestration.py
+
+      # Add future stack-specific setup commands here after the application stack is selected.
+      # Do not install project dependencies yet because no application stack exists.
+

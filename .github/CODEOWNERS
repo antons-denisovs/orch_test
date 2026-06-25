@@ -1,0 +1,6 @@
+# Placeholder ownership examples. Replace with real teams only after enterprise ownership is approved.
+# .github/agents/ @your-org/ai-platform-team
+# .github/instructions/ @your-org/ai-platform-team
+# .github/workflows/ @your-org/platform-security-team
+# docs/ai/ @your-org/ai-platform-team
+

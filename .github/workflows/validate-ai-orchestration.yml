@@ -1,0 +1,43 @@
+name: Validate AI Orchestration
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/agents/**"
+      - ".github/instructions/**"
+      - ".github/copilot-instructions.md"
+      - "AGENTS.md"
+      - "docs/ai/**"
+      - "scripts/validate-ai-orchestration.py"
+      - ".github/workflows/validate-ai-orchestration.yml"
+      - ".github/workflows/copilot-setup-steps.yml"
+  pull_request:
+    paths:
+      - ".github/agents/**"
+      - ".github/instructions/**"
+      - ".github/copilot-instructions.md"
+      - "AGENTS.md"
+      - "docs/ai/**"
+      - "scripts/validate-ai-orchestration.py"
+      - ".github/workflows/validate-ai-orchestration.yml"
+      - ".github/workflows/copilot-setup-steps.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-ai-orchestration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate AI orchestration scaffold
+        run: python scripts/validate-ai-orchestration.py
+

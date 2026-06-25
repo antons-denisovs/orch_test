@@ -1,0 +1,24 @@
+# Local scratch, generated output, and logs.
+.copilot-local/
+.agent-scratch/
+.agent-runs/
+.agent-output/
+.ai-scratch/
+*.agent.log
+copilot-session-*.log
+.env
+.env.*
+!.env.example
+coverage/
+dist/
+build/
+tmp/
+.cache/
+
+# Keep AI orchestration governance files versioned.
+!.github/agents/
+!.github/instructions/
+!.github/copilot-instructions.md
+!.github/workflows/copilot-setup-steps.yml
+!AGENTS.md
+
